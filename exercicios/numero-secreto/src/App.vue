@@ -49,6 +49,7 @@ export default {
       if (this.selectedNumber == this.secretNumber) {
         this.score++;
         this.currentTries = 0;
+        this.selectedNumber = "Nenhum";
         this.secretNumber = randomNumber(this.minSecretValue, this.maxSecretValue);
         alert("Parabéns você acertou!");
       } else if (this.selectedNumber < this.secretNumber) {
@@ -101,6 +102,10 @@ export default {
 h1,
 p {
   color: whitesmoke;
+}
+
+button {
+  cursor: pointer;
 }
 
 .d-flex {
