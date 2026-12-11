@@ -1,0 +1,145 @@
+<template>
+  <h1>Acertos: {{ score }}</h1>
+
+  <p>Selecione um número entre {{ minSecretValue }} e {{ maxSecretValue }}</p>
+  <div class="d-flex flex-wrap justify-content-center gap-05">
+    <div v-for="value in possibleValues" v-bind:key="value">
+      <button v-on:click="setSelectedNumber(value)" class="w-5 h-3">{{ value }}</button>
+    </div>
+  </div>
+  <p>Selecionado: {{ selectedNumber }}</p>
+  <button v-on:click="verifyAnswer" class="mt-1 w-10 h-3">Verificar</button>
+
+  <h3>Tentativas: {{ currentTries }}/{{ maxTries }}</h3>
+
+  <button v-on:click="resetGame">Reiniciar</button>
+</template>
+
+<script>
+let minSecretValue = 1;
+let maxSecretValue = 10;
+
+let maxTries = 5;
+
+// array com todas possiveis respostas
+let allValues = Array.from({ length: (maxSecretValue + 1) - minSecretValue }, (_, i) => minSecretValue + i);
+
+// https://keploy.io/blog/community/javascript-random-number#generating-random-integers-in-a-javascript
+function randomNumber(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+export default {
+  name: 'App',
+  
+  components: {},
+  
+  methods: {
+    setSelectedNumber(number) {
+      this.selectedNumber = number;
+    },
+
+    verifyAnswer() {
+      if (this.currentTries >= this.maxTries) {
+        this.resetGame()
+        alert("Você atingiu o limite de tentativas!");
+        return;
+      }
+
+      if (this.selectedNumber == this.secretNumber) {
+        this.score++;
+        this.currentTries = 0;
+        this.secretNumber = randomNumber(this.minSecretValue, this.maxSecretValue);
+        alert("Parabéns você acertou!");
+      } else if (this.selectedNumber < this.secretNumber) {
+        this.currentTries++;
+        alert(`O número secreto é MAIOR que o selecionado (${this.selectedNumber})`);
+      } else if (this.selectedNumber > this.secretNumber) {
+        this.currentTries++;
+        alert(`O número secreto é MENOR que o selecionado (${this.selectedNumber})`);
+      }
+    },
+
+    resetGame() {
+      this.score = 0;
+      this.currentTries = 0;
+      this.secretNumber = randomNumber(this.minSecretValue, this.maxSecretValue);
+      this.selectedNumber = "Nenhum";
+    }
+  },
+
+  data() {
+    return {
+      maxSecretValue: maxSecretValue,
+      minSecretValue: minSecretValue,
+      possibleValues: allValues,
+      
+      secretNumber: randomNumber(minSecretValue, maxSecretValue),
+      selectedNumber: "Nenhum",
+      maxTries: maxTries,
+      currentTries: 0,
+      score: 0,
+    }
+  },
+}
+</script>
+
+<style>
+* {
+  color-scheme: dark;
+}
+
+#app {
+  font-family: Avenir, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-align: center;
+  color: #2c3e50;
+  margin-top: 60px;
+}
+
+h1,
+p {
+  color: whitesmoke;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.flex_wrap {
+  flex-wrap: wrap;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+.gap-05 {
+  gap: 0.5rem;
+}
+
+.mt-1 {
+  margin-top: 1rem;
+}
+
+.w-5 {
+  width: 5rem;
+}
+
+.w-10 {
+  width: 10rem;
+}
+
+.w-30 {
+  width: 30rem;
+}
+
+.h-3 {
+  height: 3rem;
+}
+</style>
