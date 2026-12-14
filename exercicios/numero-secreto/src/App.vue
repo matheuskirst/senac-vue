@@ -1,18 +1,26 @@
 <template>
+  <header class="header d-flex justify-content-end">
+    <button v-on:click="resetGame" class="btn w-6 h-3">Reiniciar</button>
+  </header>
   <h1>Acertos: {{ score }}</h1>
 
   <p>Selecione um número entre {{ minSecretValue }} e {{ maxSecretValue }}</p>
-  <div class="d-flex flex-wrap justify-content-center gap-05">
-    <div v-for="value in possibleValues" v-bind:key="value">
-      <button v-on:click="setSelectedNumber(value)" class="w-5 h-3">{{ value }}</button>
+
+  <div class="d-flex justify-content-center">
+    <div class="d-flex flex-wrap justify-content-center gap-05 w-50">
+      <div v-for="value in possibleValues" v-bind:key="value">
+        <button v-on:click="setSelectedNumber(value)" class="btn w-6 h-3">{{ value }}</button>
+      </div>
     </div>
   </div>
-  <p>Selecionado: {{ selectedNumber }}</p>
-  <button v-on:click="verifyAnswer" class="mt-1 w-10 h-3">Verificar</button>
-
-  <h3>Tentativas: {{ currentTries }}/{{ maxTries }}</h3>
-
-  <button v-on:click="resetGame">Reiniciar</button>
+  
+  <h2>Selecionado: {{ selectedNumber }}</h2>
+  
+  <button v-on:click="verifyAnswer" class="btn mt-1 w-10 h-3">Verificar</button>
+  
+  <!-- binding classes -->
+  <!-- https://vuejs.org/guide/essentials/class-and-style.html -->
+  <h3 :class="{ 'text-success': currentTries <= 2, 'text-warning': currentTries > 2, 'text-danger': currentTries >= 5 }">Tentativas: {{ currentTries }}/{{ maxTries }}</h3>
 </template>
 
 <script>
@@ -21,7 +29,7 @@ let maxSecretValue = 10;
 
 let maxTries = 5;
 
-// array com todas possiveis respostas
+// array com todas opções
 let allValues = Array.from({ length: (maxSecretValue + 1) - minSecretValue }, (_, i) => minSecretValue + i);
 
 // https://keploy.io/blog/community/javascript-random-number#generating-random-integers-in-a-javascript
@@ -42,7 +50,7 @@ export default {
     verifyAnswer() {
       if (this.currentTries >= this.maxTries) {
         this.resetGame()
-        alert("Você atingiu o limite de tentativas!");
+        alert("Você errou e atingiu o limite de tentativas!\nJogo reiniciado.");
         return;
       }
 
@@ -100,12 +108,21 @@ export default {
 }
 
 h1,
+h2,
+h3,
+h4,
 p {
   color: whitesmoke;
 }
 
 button {
+  background-color: #292d31;
+  font-size: larger;
   cursor: pointer;
+}
+
+.header {
+  padding-inline: 2rem;
 }
 
 .d-flex {
@@ -116,12 +133,17 @@ button {
   flex-direction: column;
 }
 
-.flex_wrap {
+.flex-wrap {
   flex-wrap: wrap;
+  flex-basis: 30%;
 }
 
 .justify-content-center {
   justify-content: center;
+}
+
+.justify-content-end {
+  justify-content: flex-end;
 }
 
 .gap-05 {
@@ -136,6 +158,10 @@ button {
   width: 5rem;
 }
 
+.w-6 {
+  width: 6rem;
+}
+
 .w-10 {
   width: 10rem;
 }
@@ -144,7 +170,44 @@ button {
   width: 30rem;
 }
 
+.w-50 {
+  width: 50rem;
+}
+
 .h-3 {
   height: 3rem;
+}
+
+.h-4 {
+  height: 4rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+
+  &:hover {
+    filter: brightness(70%);
+  }
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.align-content-center {
+  align-content: center;
+}
+
+.text-success {
+  color: lime;
+}
+
+.text-warning {
+  color: yellow;
+}
+
+.text-danger {
+  color: red;
 }
 </style>
