@@ -93,7 +93,7 @@ export default {
 }
 </script>
 
-<style>
+<style lang="scss">
 * {
   color-scheme: dark;
 }
@@ -146,40 +146,39 @@ button {
   justify-content: flex-end;
 }
 
-.gap-05 {
-  gap: 0.5rem;
+// gap
+@for $i from 1 through 50 {
+  .gap-#{$i} {
+    gap: $i * 1rem;
+  }
 }
 
-.mt-1 {
-  margin-top: 1rem;
+// half gap
+@for $i from 1 through 50 {
+  .gap-0#{$i} {
+    gap: $i * 0.1rem;
+  }
 }
 
-.w-5 {
-  width: 5rem;
+// margin top
+@for $i from 1 through 50 {
+  .mt-#{$i} {
+    margin-top: $i * 1rem;
+  }
 }
 
-.w-6 {
-  width: 6rem;
+// width
+@for $i from 1 through 50 {
+  .w-#{$i} {
+    width: $i * 1rem;
+  }
 }
 
-.w-10 {
-  width: 10rem;
-}
-
-.w-30 {
-  width: 30rem;
-}
-
-.w-50 {
-  width: 50rem;
-}
-
-.h-3 {
-  height: 3rem;
-}
-
-.h-4 {
-  height: 4rem;
+// height
+@for $i from 1 through 50 {
+  .h-#{$i} {
+    height: $i * 1rem;
+  }
 }
 
 .btn {
