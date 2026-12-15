@@ -1,5 +1,5 @@
 <template>
-  <AppHeader v-if="mostrarHeader" name="Matheus"/>
+  <AppHeader v-if="mostrarHeader" :name='primeiroNome'/>
   <main>
     <div class="d-flex flex-column gap-1 align-items-center">
       <div>
@@ -16,12 +16,10 @@
       </div>
       
       <div>
-        <div v-show="deveMostrarTarefas">
-          <div v-for="(tarefa, indice ) in tarefas" v-bind:key="indice">
-            <span>{{ indice + 1 }} - {{ tarefa }}</span>
-          </div>
-        </div>
         <button v-on:click="toggleTarefas">Exibir tarefas</button>
+        <div v-show="deveMostrarTarefas">
+          <ItemTarefa v-for="(tarefa, indice) in tarefas" v-bind:key="indice" :indice="indice" :tarefa="tarefa"></ItemTarefa>
+        </div>
       </div>
     
       <div>
@@ -40,6 +38,7 @@
 import AppHeader from './components/AppHeader.vue';
 import AppFooter from './components/AppFooter.vue';
 import AppContador from './components/AppContador.vue';
+import ItemTarefa from './components/ItemTarefa.vue';
 
 export default {
   name: "App",
@@ -47,6 +46,7 @@ export default {
     AppHeader,
     AppFooter,
     AppContador,
+    ItemTarefa,
   },
 
   methods: {
@@ -74,10 +74,34 @@ export default {
 
       deveMostrarTarefas: false,
       tarefas: [
-        'Estudar mais vue',
-        'Revisar django',
-        'Descansar e jogar',
-        'Pedalar no interior'
+        {
+          id: 1,
+          titulo: 'Estudar mais vue',
+          descricao: 'Focar durante as férias',
+          imgUrl: '',
+          completado: false
+        },
+        {
+          id: 2,
+          titulo: 'Revisar django',
+          descricao: 'djanho',
+          imgUrl: '',
+          completado: false
+        },
+        {
+          id: 3,
+          titulo: 'Ir pra praia',
+          descricao: 'Ver caminho e hospedagem',
+          imgUrl: '',
+          completado: true
+        },
+        {
+          id: 4,
+          titulo: 'Jogar GTA 6',
+          descricao: 'Thank you cyberleek',
+          imgUrl: '',
+          completado: false
+        },
       ],
     }
   }
