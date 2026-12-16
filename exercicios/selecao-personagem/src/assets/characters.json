@@ -1,0 +1,56 @@
+[
+    {
+        "id": 1,
+        "name": "Subject 106",
+        "listImage": "https://static.wikia.nocookie.net/trepang2/images/8/86/106_image1.png/revision/latest?cb=20240807165712",
+        "detailImage": ""
+    },
+    {
+        "id": 2,
+        "name": "Subject 105",
+        "listImage": "https://static.wikia.nocookie.net/trepang2/images/6/6e/T_OutfitSelect_105.png/revision/latest?cb=20240926122230",
+        "detailImage": ""
+    },
+    {
+        "id": 3,
+        "name": "Mothman",
+        "listImage": "https://static.wikia.nocookie.net/trepang2/images/e/e1/MothmanChase1.png/revision/latest/scale-to-width-down/1000?cb=20260626052346",
+        "detailImage": ""
+    },
+    {
+        "id": 4,
+        "name": "The Enforcer",
+        "listImage": "https://static.wikia.nocookie.net/trepang2/images/3/38/The_Enforcer.png/revision/latest?cb=20240228104437",
+        "detailImage": ""
+    },
+    {
+        "id": 5,
+        "name": "Flesh Golem",
+        "listImage": "https://cdna.artstation.com/p/assets/images/images/064/470/834/large/alejandro-olmo-aos-golemfinalcomposit.jpg?1687991711",
+        "detailImage": ""
+    },
+    {
+        "id": 6,
+        "name": "The Patriarch",
+        "listImage": "https://static.wikia.nocookie.net/trepang2/images/6/60/Screenshot_2024-08-07_200034.png/revision/latest/scale-to-width/360?cb=20240807170446",
+        "detailImage": ""
+    },
+    {
+        "id": 7,
+        "name": "Subject 83",
+        "listImage": "https://static.wikia.nocookie.net/trepang2/images/5/50/Subject83.jpg/revision/latest/scale-to-width-down/1000?cb=20251013002310",
+        "detailImage": ""
+    },
+    {
+        "id": 8,
+        "name": "HMS-Omega",
+        "listImage": "https://static.wikia.nocookie.net/trepang2/images/6/6f/HMS_Omega.jpg/revision/latest/scale-to-width-down/1000?cb=20250629165839",
+        "detailImage": ""
+    },
+    {
+        "id": 9,
+        "name": "Subject 107",
+        "listImage": "https://static.wikia.nocookie.net/trepang2/images/9/96/Cycle107.png/revision/latest?cb=20241109145809",
+        "detailImage": ""
+    }
+]
