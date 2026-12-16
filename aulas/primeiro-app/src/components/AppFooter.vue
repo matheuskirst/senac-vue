@@ -1,6 +1,6 @@
 <template>
   <footer class="footer">
-    <h1>Footer</h1>
+    <h1>Primeiro App</h1>
   </footer>
 </template>
 
@@ -13,12 +13,14 @@ export default {
 <style scoped>
 
 h1 {
+  margin-top: 1rem;
   color: #ffffff;
   font-size: 40px;
 }
 
 .footer {
   height: 80px;
+  margin-top: auto;
   background-color: green;
 }
 </style>

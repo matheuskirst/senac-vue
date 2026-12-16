@@ -1,6 +1,5 @@
 <template>
   <header class="header">
-    <h1>Header</h1>
     <h1>Olá {{ name }}!</h1>
   </header>
 </template>
@@ -18,6 +17,7 @@ export default {
 h1 {
   color: #ffffff;
   font-size: 40px;
+  margin-top: 1rem;
 }
 
 .header {

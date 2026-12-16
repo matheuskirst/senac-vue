@@ -2,15 +2,23 @@
   <div>
     <p>Contador: {{ contagem }}</p>
     
-    <button v-on:click="CounterAdd">Adicionar</button>
-    <button v-on:click="CounterSub">Remover</button>
-    <button v-on:click="CounterReset">Reiniciar</button>
+    <div class="d-flex gap-05">
+      <AppButton v-on:click="CounterAdd" :text="'Adicionar'"/>
+      <AppButton v-on:click="CounterSub" :text="'Remover'"/>
+      <AppButton v-on:click="CounterReset" :text="'Reiniciar'"/>
+    </div>
   </div>
 </template>
 
 <script>
+import AppButton from './AppButton.vue';
+
 export default {
   name: "AppContador",
+
+  components: {
+    AppButton
+  },
 
   methods: {
     CounterAdd() {
