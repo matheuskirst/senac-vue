@@ -3,22 +3,22 @@
   <h2 class="subtitle">BREAK THE CYCLE</h2>
   <h2 class="undertitle">CHOOSE YOUR FIGHTER</h2>
   <div class="container">
-    <div id="first-character" class="container-secondary">
-  
+    <div class="container-secondary">
+      <CharacterCard v-if="firstCharacter" :character="firstCharacter" @remove="() => firstCharacter = null"/>
     </div>
-  
+    
     <div class="container-secondary">
       <CharacterList :characters="characters"/>
     </div>
-  
-    <div id="second-character" class="container-secondary">
-  
+    
+    <div class="container-secondary">
+      <CharacterCard v-if="secondCharacter" :character="secondCharacter" @remove="() => secondCharacter = null"/>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, provide, render, createVNode } from 'vue';
+import { ref, provide } from 'vue';
 
 import charactersJson from './assets/characters.json';
 
@@ -31,38 +31,20 @@ let firstCharacter = ref(null);
 let secondCharacter = ref(null);
 
 function selectCharacter(character) {
+  if (firstCharacter.value == character) {
+    return;
+  }
+  
   if (!firstCharacter.value) {
-    setFirstCharacter(character);
+    firstCharacter.value = character;
   } else if (firstCharacter.value && !secondCharacter.value) {
-    setSecondCharacter(character);
+    secondCharacter.value = character;
   }
 }
 
-function setFirstCharacter(character) {
-  const target = document.getElementById("first-character")
-  const card = createVNode(CharacterCard, {character: character})
-  render(card, target);
-  firstCharacter.value = character;
-}
-
-function setSecondCharacter(character) {
-  const target = document.getElementById("second-character")
-  const card = createVNode(CharacterCard, {character: character})
-  render(card, target);
-  secondCharacter.value = character;
-}
-
-// function removeFirstCharacter() {
-//   firstCharacter.value = null;
-// }
-
-// function removeSecondCharacter() {
-//   secondCharacter.value = null;
-// }
-
-// injecting function for the list elements
-// https://vuejs.org/guide/components/provide-inject.html
-provide('onSelectCharacter', selectCharacter);
+provide('firstCharacter', firstCharacter)
+provide('secondCharacter', secondCharacter)
+provide('selectCharacter', selectCharacter);
 </script>
 
 <style scoped>

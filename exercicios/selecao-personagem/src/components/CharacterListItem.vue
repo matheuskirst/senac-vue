@@ -1,5 +1,8 @@
 <template>
-    <button v-on:click="onSelectCharacter(character)">
+    <button
+    :disabled="firstCharacter?.id == character.id || secondCharacter?.id == character.id"
+    v-on:click="selectCharacter(character)"
+    >
         <img :src="character.listImage" :alt="character.name">
     </button>
 </template>
@@ -7,7 +10,9 @@
 <script setup>
 import { inject, defineProps } from 'vue';
 
-const onSelectCharacter = inject('onSelectCharacter');
+const selectCharacter = inject('selectCharacter');
+const firstCharacter = inject('firstCharacter');
+const secondCharacter = inject('secondCharacter');
 
 defineProps({
     character: { type: Object },
@@ -35,6 +40,12 @@ button {
 
     &:hover {
         box-shadow: 0 0 2px 2px red;
+    }
+
+    &:disabled {    
+        filter: opacity(20%);
+        cursor: auto;
+        box-shadow: none;
     }
 }
 
