@@ -1,6 +1,9 @@
 <template>
     <button
-    :disabled="firstCharacter?.id == character.id || secondCharacter?.id == character.id"
+    :disabled="firstCharacter?.id == character.id
+    || secondCharacter?.id == character.id
+    || allSelected == true"
+
     v-on:click="selectCharacter(character)"
     >
         <img :src="character.listImage" :alt="character.name">
@@ -13,6 +16,7 @@ import { inject, defineProps } from 'vue';
 const selectCharacter = inject('selectCharacter');
 const firstCharacter = inject('firstCharacter');
 const secondCharacter = inject('secondCharacter');
+const allSelected = inject('allSelected');
 
 defineProps({
     character: { type: Object },
@@ -36,14 +40,15 @@ button {
     cursor: pointer;
     padding: 0;
 
-    border: 1px solid darkslategray;
+    border: none;
 
     &:hover {
         box-shadow: 0 0 2px 2px red;
     }
 
-    &:disabled {    
-        filter: opacity(20%);
+    &:disabled {
+        pointer-events: none;
+        opacity: 20%;
         cursor: auto;
         box-shadow: none;
     }

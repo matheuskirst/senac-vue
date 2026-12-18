@@ -1,4 +1,5 @@
-## Exercício seleção de personagem naruto
+## Exercício seleção de personagem
+Tema: [TREPANG²](https://store.steampowered.com/app/1164940/Trepang2/)
 
 ## Requisitos
 - Deve ter um logo na parte de cima da tela
@@ -10,23 +11,16 @@
 - No lado esquerdo da tela deve ser exibido o personagem 1 e no lado direito da tela deve ser exibido o personagem 2. Usar a imagem de detalhe.
 - Deve haver um botão de remover abaixo dos personagens 1 e 2. Deve remover o respectivo personagem sem alterar o outro selecionado.
 
-## Util
-Dentro de `arquivos-uteis` há:
-- `background-naruto.jpeg` imagem de fundo do site
-- `logo-home.png` logo do site
-- `personagens.json` arquivo json com todos os personagens
-- `njnaruto.ttf` arquivo para importar a fonte do naruto
-
 ---
 Como importar a fonte
 ```css
 @font-face {
-  font-family: naruto;
-  src: url('../fonts/njnaruto.ttf');
+  font-family: nome_da_fonte;
+  src: url('../fonts/fonte_nome.ttf');
 }
 
 h1 {
-  font-family: naruto
+  font-family: nome_da_fonte
 }
 
 ```
@@ -34,7 +28,7 @@ h1 {
 Como importar e usar arquivo json no vue
 ```vue
 <script setup>
-import personagens from './naruto.json'
+import personagens from './characters.json'
 </script>
 
 <template>
