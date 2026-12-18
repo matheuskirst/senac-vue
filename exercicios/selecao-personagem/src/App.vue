@@ -1,7 +1,7 @@
 <template>
-  <img class="background-image" src="https://static.wikia.nocookie.net/trepang2/images/f/f5/MM_Prologue_1.png/revision/latest?cb=20240228114230" alt="level image">
+  <img class="background-image" :src="backgroundImageUrl" alt="level image">
 
-  <AppHeader/>
+  <AppHeader :levels="levels"/>
 
   <div class="content">
     <h1 class="undertitle">CHOOSE YOUR FIGHTER</h1>
@@ -24,7 +24,8 @@
 <script setup>
 import { ref, provide } from 'vue';
 
-import characters from '../characters.json';
+import characters from '../data/characters.json';
+import levels from '../data/levels.json'
 
 import AppHeader from './components/AppHeader.vue';
 import CharacterCard from './components/CharacterCard.vue';
@@ -33,6 +34,8 @@ import CharacterList from './components/CharacterList.vue';
 let firstCharacter = ref(null);
 let secondCharacter = ref(null);
 let allSelected = ref(false)
+
+let backgroundImageUrl = ref(levels[0].imageUrl);
 
 function selectCharacter(character) {
   if (!firstCharacter.value) {

@@ -1,0 +1,57 @@
+[
+    {
+        "id": 1,
+        "name": "Site 14",
+        "imageUrl": "https://static.wikia.nocookie.net/trepang2/images/f/f5/MM_Prologue_1.png/revision/latest/scale-to-width-down/1000?cb=20240228114230"
+    },
+    {
+        "id": 2,
+        "name": "Pandora Institute",
+        "imageUrl": "https://static.wikia.nocookie.net/trepang2/images/0/05/MM_Mothman_3d.png/revision/latest/scale-to-width-down/1000?cb=20240304095445"
+    },
+    {
+        "id": 3,
+        "name": "Jorvik Castle",
+        "imageUrl": null
+    },
+    {
+        "id": 4,
+        "name": "Site 83",
+        "imageUrl": null
+    },
+    {
+        "id": 5,
+        "name": "Horizon HQ",
+        "imageUrl": null
+    },
+    {
+        "id": 6,
+        "name": "Gunnarson Complex",
+        "imageUrl": null
+    },
+    {
+        "id": 7,
+        "name": "Kellington Colliery",
+        "imageUrl": null
+    },
+    {
+        "id": 8,
+        "name": "Oil Rig",
+        "imageUrl": null
+    },
+    {
+        "id": 9,
+        "name": "Iron Dragon Data Center",
+        "imageUrl": null
+    },
+    {
+        "id": 10,
+        "name": "Unidentified Structure",
+        "imageUrl": null
+    },
+    {
+        "id": 11,
+        "name": "Crash Site",
+        "imageUrl": null
+    }
+]
