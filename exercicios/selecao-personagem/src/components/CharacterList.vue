@@ -21,9 +21,9 @@ defineProps({
 .characters-container {
     display: flex;
     gap: 1rem;
+    max-width: 400px;
     flex-wrap: wrap;
 
     justify-content: center;
-    flex-basis: 60%;
 }
 </style>

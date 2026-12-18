@@ -1,18 +1,7 @@
 <template>
   <img class="background-image" src="https://static.wikia.nocookie.net/trepang2/images/f/f5/MM_Prologue_1.png/revision/latest?cb=20240228114230" alt="level image">
 
-  <header class="header">
-    <div class="title-container">
-      <h1 class="title">TREPANG²</h1>
-      <h2 class="subtitle">BREAK THE CYCLE</h2>
-    </div>
-
-    <!-- <div class="levels-container">
-      <label for="levels">Missões</label>
-      <select name="levels" id="levels-select">
-      </select>
-    </div> -->
-  </header>
+  <AppHeader/>
 
   <div class="content">
     <h1 class="undertitle">CHOOSE YOUR FIGHTER</h1>
@@ -37,6 +26,7 @@ import { ref, provide } from 'vue';
 
 import characters from '../characters.json';
 
+import AppHeader from './components/AppHeader.vue';
 import CharacterCard from './components/CharacterCard.vue';
 import CharacterList from './components/CharacterList.vue';
 
@@ -79,13 +69,6 @@ provide('selectCharacter', selectCharacter);
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-}
-
-.header {
-  position: relative;
-  background-color: black;
-  padding: 5px 2rem 1rem 2rem;
 }
 
 .content {
@@ -95,27 +78,6 @@ provide('selectCharacter', selectCharacter);
   padding-block: 1rem;
 }
 
-.title-container {
-  justify-self: center;
-}
-
-.title {
-  font-family: pirulen;
-  transform: scale(1, 1.2);
-  color: white;
-}
-
-.subtitle {
-  margin-top: 10px;
-  margin-bottom: 0;
-  text-decoration-line: line-through;
-}
-
-.undertitle {
-  font-family: industry_black;
-  color: white;
-  -webkit-text-stroke: 2px black;
-}
 </style>
 
 <style>
