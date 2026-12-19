@@ -48,7 +48,7 @@ button {
 
     &:disabled {
         pointer-events: none;
-        opacity: 20%;
+        opacity: 40%;
         cursor: auto;
         box-shadow: none;
     }

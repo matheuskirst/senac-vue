@@ -38,6 +38,10 @@ let allSelected = ref(false)
 let backgroundImageUrl = ref(levels[0].imageUrl);
 
 function selectCharacter(character) {
+  if (allSelected == true) {
+    return
+  }
+
   if (!firstCharacter.value) {
     firstCharacter.value = character;
   } else if (firstCharacter.value && !secondCharacter.value) {
