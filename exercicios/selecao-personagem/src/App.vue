@@ -38,7 +38,7 @@ let allSelected = ref(false)
 let backgroundImageUrl = ref(levels[0].imageUrl);
 
 function selectCharacter(character) {
-  if (allSelected == true) {
+  if (allSelected.value == true) {
     return
   }
 
